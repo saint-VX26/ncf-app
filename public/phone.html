@@ -7,20 +7,15 @@
 <body id="phoneBody">
   <div class="container">
     <h1>He Walked Where I Walk</h1>
-    <h2>Sunday 29 November · 6:00 PM</h2>
+    <!-- The date is kept, but the time is removed -->
+    <h2>Sunday 29 November</h2>
     
     <div id="statusText" style="color: #aaa; font-size: 1.2rem; margin-top: 2rem;">Waiting for the countdown to start...</div>
     
-    <div id="timerWrapper" class="hidden">
-      <div class="timer-grid">
-        <div id="box-m" class="time-box">
-          <div id="t-m" class="time-num">00</div>
-          <div class="time-label">Minutes</div>
-        </div>
-        <div id="box-s" class="time-box">
-          <div id="t-s" class="time-num">00</div>
-          <div class="time-label">Seconds</div>
-        </div>
+    <div id="timerWrapper" class="hidden" style="margin: 3rem 0;">
+      <!-- The single MM:SS clock -->
+      <div id="clockDisplay" style="font-family: 'Bebas Neue', sans-serif; font-size: 7rem; line-height: 1; color: #fff; text-shadow: 0 0 30px rgba(234, 179, 8, 0.4);">
+        00:00
       </div>
     </div>
 
@@ -35,10 +30,7 @@
     const timerWrapper = document.getElementById('timerWrapper');
     const statusEl = document.getElementById('statusText');
     const noticeEl = document.getElementById('playNotice');
-    const boxM = document.getElementById('box-m');
-    const boxS = document.getElementById('box-s');
-    const tM = document.getElementById('t-m');
-    const tS = document.getElementById('t-s');
+    const clockDisplay = document.getElementById('clockDisplay');
     let currentState = null;
 
     syncClock().then(() => {
@@ -67,15 +59,14 @@
           const m = Math.floor(totalSecs / 60);
           const s = totalSecs % 60;
           
-          tM.textContent = String(m).padStart(2, '0');
-          tS.textContent = String(s).padStart(2, '0');
+          clockDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
           
           if (remaining < 10000) {
-             boxM.classList.add('warning-box'); boxS.classList.add('warning-box');
-             tM.classList.add('warning-text'); tS.classList.add('warning-text');
+             clockDisplay.style.color = '#ef4444';
+             clockDisplay.style.textShadow = '0 0 30px rgba(239, 68, 68, 0.8)';
           } else {
-             boxM.classList.remove('warning-box'); boxS.classList.remove('warning-box');
-             tM.classList.remove('warning-text'); tS.classList.remove('warning-text');
+             clockDisplay.style.color = '#ffffff';
+             clockDisplay.style.textShadow = '0 0 30px rgba(234, 179, 8, 0.4)';
           }
         }
       }
